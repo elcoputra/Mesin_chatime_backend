@@ -1,0 +1,7 @@
+{
+  "env": {
+    "DB_USERNAME": "elco",
+    "DB_PW": "1234",
+    "DB_NAME": "DrinkMaker"
+  }
+}
