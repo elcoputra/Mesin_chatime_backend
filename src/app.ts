@@ -34,7 +34,7 @@ connect(`mongodb+srv://chatime:1234567890@cluster0.3aj9v.mongodb.net/<dbname>?re
   useUnifiedTopology: true,
 })
   .then(() => {
-    app.listen(5000, () => console.log('Server Running'));
+    app.listen(process.env.PORT || 5000, () => console.log('Server Running'));
   })
   .catch((err) => {
     console.log(err);
