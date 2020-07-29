@@ -29,7 +29,7 @@ app.use(
   })
 );
 
-connect(`mongodb://localhost:27017/chatime`, {
+connect(`mongodb+srv://chatime:1234567890@cluster0.3aj9v.mongodb.net/<dbname>?retryWrites=true&w=majority`, {
   useNewUrlParser: true,
   useUnifiedTopology: true,
 })
