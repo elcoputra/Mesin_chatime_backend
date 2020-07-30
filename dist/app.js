@@ -23,12 +23,12 @@ app.use('/graphql', express_graphql_1.graphqlHTTP({
     schema: schema_1.default,
     rootValue: resolvers_1.default,
 }));
-mongoose_1.connect(`mongodb+srv://chatime:1234567890@cluster0.3aj9v.mongodb.net/<dbname>?retryWrites=true&w=majority`, {
+mongoose_1.connect(`mongodb+srv://chatime:1234567890@cluster0.3aj9v.mongodb.net/chatime?retryWrites=true&w=majority`, {
     useNewUrlParser: true,
     useUnifiedTopology: true,
 })
     .then(() => {
-    app.listen(5000, () => console.log('Server Running'));
+    app.listen(process.env.PORT || 5000, () => console.log('Server Running'));
 })
     .catch((err) => {
     console.log(err);

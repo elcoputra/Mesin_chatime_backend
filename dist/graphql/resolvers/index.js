@@ -12,7 +12,7 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
     return (mod && mod.__esModule) ? mod : { "default": mod };
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-const bcrypt_1 = __importDefault(require("bcrypt"));
+const bcryptjs_1 = __importDefault(require("bcryptjs"));
 const jsonwebtoken_1 = __importDefault(require("jsonwebtoken"));
 const drink_1 = __importDefault(require("../../models/drink"));
 const user_1 = __importDefault(require("../../models/user"));
@@ -84,7 +84,7 @@ exports.default = {
             if (user) {
                 throw new Error('Email sudah terdaftar');
             }
-            const encrypted = yield bcrypt_1.default.hash(args.userInput.pass, 12);
+            const encrypted = yield bcryptjs_1.default.hash(args.userInput.pass, 12);
             const userData = new user_1.default({
                 email: args.userInput.email,
                 pass: encrypted,
@@ -138,7 +138,7 @@ exports.default = {
         if (!user) {
             throw new Error('Tidak terdaftar');
         }
-        const isEqual = bcrypt_1.default.compare(args.pass, user.pass);
+        const isEqual = bcryptjs_1.default.compare(args.pass, user.pass);
         if (!isEqual) {
             throw new Error('SALAH!');
         }
