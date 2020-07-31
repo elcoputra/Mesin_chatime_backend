@@ -1,71 +1,31 @@
 import { buildSchema } from 'graphql';
 
+import { Drink, DrinkInput } from './drinks.schema';
+import { User, Auth, UserInput } from './user.schema'
+import { Liquid } from './liquid.schema'
+import { Topping } from './topping.shema'
+import {ConfigApp, ConfigAppInput} from './configApp.schema'
+
 export default buildSchema(`
 type FeedBack {
     _id:ID!
     message: String!
 }
-type Drink {
-    _id: ID!
-    name: String!
-    toppingId: Topping!
-    liquidId: Liquid!
-    option: String!
-    thumbnail : Int!
-}
-type User {
-    _id: ID!
-    email: String!
-    pass: String
-}
-type Auth {
-    userId: ID!
-    token: String!
-    tokenExpiration: Int!
-}
-type Liquid{
-    _id: ID!
-    name: String!
-}
-type Topping{
-    _id: ID!
-    name: String!
-}
-type ConfigApp{
-    _id: ID
-    appName: String
-    primaryColor: String
-    secondaryColor: String
-    thridColor: String
-    forthColor: String
-    dangerColor: String
-    appNameColor: String
-    appNameSize: Int
-    contrastColor: String
-}
-input DrinkInput {
-    name: String!
-    toppingId: ID!
-    liquidId: ID!
-    option: String!
-    thumbnail : Int!
-}
-input UserInput {
-    email: String!
-    pass: String!
-},
-input ConfigAppInput{
-    _id: ID
-    appName: String
-    primaryColor: String
-    secondaryColor: String
-    thridColor: String
-    forthColor: String
-    dangerColor: String
-    appNameColor: String
-    appNameSize: Int
-    contrastColor: String
-}
+${User}
+${Auth}
+${UserInput}
+
+${Drink}
+${DrinkInput}
+
+${Liquid}
+
+${Topping}
+
+${ConfigApp}
+
+${ConfigAppInput}
+
 type RootQuery{
     login(email:String!, pass:String!): Auth!
     drinks: [Drink!]!
@@ -74,6 +34,7 @@ type RootQuery{
     feedBack: [FeedBack]
     configApp: ConfigApp
 }
+
 type RootMutation{
     createDrinks(drinkInput : DrinkInput): Drink
     createUser(userInput : UserInput): User

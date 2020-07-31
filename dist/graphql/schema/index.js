@@ -1,72 +1,31 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 const graphql_1 = require("graphql");
+const drinks_schema_1 = require("./drinks.schema");
+const user_schema_1 = require("./user.schema");
+const liquid_schema_1 = require("./liquid.schema");
+const topping_shema_1 = require("./topping.shema");
+const configApp_schema_1 = require("./configApp.schema");
 exports.default = graphql_1.buildSchema(`
 type FeedBack {
     _id:ID!
     message: String!
 }
-type Drink {
-    _id: ID!
-    name: String!
-    toppingId: Topping!
-    liquidId: Liquid!
-    option: String!
-    thumbnail : Int!
-}
-type User {
-    _id: ID!
-    email: String!
-    pass: String
-}
-type Auth {
-    userId: ID!
-    token: String!
-    tokenExpiration: Int!
-}
-type Liquid{
-    _id: ID!
-    name: String!
-}
-type Topping{
-    _id: ID!
-    name: String!
-}
-type ConfigApp{
-    _id: ID
-    appName: String
-    primaryColor: String
-    secondaryColor: String
-    thridColor: String
-    forthColor: String
-    dangerColor: String
-    appNameColor: String
-    appNameSize: Int
-    contrastColor: String
-}
-input DrinkInput {
-    name: String!
-    toppingId: ID!
-    liquidId: ID!
-    option: String!
-    thumbnail : Int!
-}
-input UserInput {
-    email: String!
-    pass: String!
-},
-input ConfigAppInput{
-    _id: ID
-    appName: String
-    primaryColor: String
-    secondaryColor: String
-    thridColor: String
-    forthColor: String
-    dangerColor: String
-    appNameColor: String
-    appNameSize: Int
-    contrastColor: String
-}
+${user_schema_1.User}
+${user_schema_1.Auth}
+${user_schema_1.UserInput}
+
+${drinks_schema_1.Drink}
+${drinks_schema_1.DrinkInput}
+
+${liquid_schema_1.Liquid}
+
+${topping_shema_1.Topping}
+
+${configApp_schema_1.ConfigApp}
+
+${configApp_schema_1.ConfigAppInput}
+
 type RootQuery{
     login(email:String!, pass:String!): Auth!
     drinks: [Drink!]!
@@ -75,6 +34,7 @@ type RootQuery{
     feedBack: [FeedBack]
     configApp: ConfigApp
 }
+
 type RootMutation{
     createDrinks(drinkInput : DrinkInput): Drink
     createUser(userInput : UserInput): User

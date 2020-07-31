@@ -1,4 +1,8 @@
-import {Schema, Types, model} from 'mongoose'
+import mongoose, {Schema, Types, model} from 'mongoose'
+
+export type LiquidModel = mongoose.Document & {
+    name: string
+}
 
 const liquidSchema = new Schema({
     name:{
@@ -8,4 +12,4 @@ const liquidSchema = new Schema({
 
 });
 
-export default model('liquid',liquidSchema)
+export default model<LiquidModel>('liquid',liquidSchema)

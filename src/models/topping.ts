@@ -1,4 +1,9 @@
-import {Schema, Types, model} from 'mongoose'
+import mongoose, { Schema, Types, model } from 'mongoose'
+import { type } from 'os';
+
+export type ToppingModel = mongoose.Document & {
+    name: string
+}
 
 const toppingSchema = new Schema({
     name:{
@@ -8,4 +13,4 @@ const toppingSchema = new Schema({
 
 });
 
-export default model('topping',toppingSchema)
+export default model<ToppingModel>('topping',toppingSchema)

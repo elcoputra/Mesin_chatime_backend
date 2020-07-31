@@ -16,7 +16,7 @@ app.use(cors());
 app.use(body_parser_1.default.json());
 app.use(isAuth_1.default);
 app.get('/', (req, res, next) => {
-    res.send('Hello');
+    res.send('WHAT !');
 });
 app.use('/graphql', express_graphql_1.graphqlHTTP({
     graphiql: true,

@@ -19,7 +19,7 @@ const drinkSchema = new mongoose_1.Schema({
     option: {
         type: String,
         enum: ['LESS_ICE', 'NO_ICE', 'NO_SUGAR'],
-        required: true
+        required: true,
     },
     thumbnail: {
         type: Number,

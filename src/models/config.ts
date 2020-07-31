@@ -1,4 +1,17 @@
-import { Schema, Types, model } from 'mongoose';
+import mongoose, { Schema, Types, model } from 'mongoose';
+
+export type ConfigModel = mongoose.Document & {
+  _id: string;
+  appName: string;
+  primaryColor: string;
+  secondaryColor: string;
+  thridColor: string;
+  forthColor: string;
+  dangerColor: string;
+  appNameColor: string;
+  appNameSize: number;
+  contrastColor: string;
+};
 
 const configSchema = new Schema({
   _id: {
@@ -43,4 +56,4 @@ const configSchema = new Schema({
   },
 });
 
-export default model('config', configSchema);
+export default model<ConfigModel>('config', configSchema);

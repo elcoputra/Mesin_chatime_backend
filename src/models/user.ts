@@ -1,4 +1,9 @@
-import { Schema, Types, model } from 'mongoose';
+import mongoose, { Schema, Types, model } from 'mongoose';
+
+export type UserModel = mongoose.Document & {
+  email: string;
+  pass: string;
+}
 
 const userSchema = new Schema({
   email: {
@@ -11,4 +16,4 @@ const userSchema = new Schema({
   },
 });
 
-export default model('user', userSchema);
+export default model<UserModel>('user', userSchema);

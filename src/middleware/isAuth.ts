@@ -1,13 +1,17 @@
 import jwt from 'jsonwebtoken';
 
-export default (req: any, res: any, next: any) => {
-  const authHeader = req.get('Authorization');
+export default (
+  req: { isAuth: boolean; userId: string; get: any },
+  res: any,
+  next: any
+) => {
+  const authHeader: string = req.get('Authorization');
   if (!authHeader) {
     req.isAuth = false;
     return next();
   }
 
-  const token = authHeader.split(' ')[1];
+  const token: string = authHeader.split(' ')[1];
   if (!token || token === '') {
     req.isAuth = false;
     return next();

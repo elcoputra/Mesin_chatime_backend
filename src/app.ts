@@ -17,7 +17,7 @@ app.use(bodyParser.json());
 app.use(isAuth)
 
 app.get('/', (req: Request, res: Response, next: NextFunction) => {
-  res.send('Hello');
+  res.send('WHAT !');
 });
 
 app.use(
